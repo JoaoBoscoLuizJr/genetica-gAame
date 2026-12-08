@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="Genética Quest 2D — aprenda genética em uma aventura RPG.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Genética Quest 2D</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🧬</span><div><b>GENÉTICA QUEST</b><small> A jornada do conhecimento</small></div></div>
+      <div class="stats"><span>⭐ <b id="xp">0</b> XP</span><span>🪙 <b id="coins">0</b></span><span>❤️ <b id="lives">3</b></span></div>
+    </header>
+    <section class="game-shell">
+      <div class="game-heading"><div><span class="eyebrow">MUNDO DA GENÉTICA</span><h1 id="areaTitle">Vale dos Genes</h1></div><button id="soundBtn" class="icon-btn" aria-label="Som">🔊</button></div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="540" aria-label="Mapa 2D do jogo"></canvas>
+        <div id="toast" class="toast"></div>
+        <div class="map-tip">Explore o mapa e aproxime-se dos portais ✨</div>
+      </div>
+      <div class="below">
+        <div class="quest-card"><div class="quest-icon" id="questIcon">🧬</div><div class="quest-copy"><b id="questName">Portal dos Genes</b><small id="questDesc">Encontre o portal brilhante para iniciar sua aventura.</small></div><button id="playBtn" class="primary">Jogar fase</button></div>
+        <div class="progress-line"><span id="progressText">0 de 5 regiões concluídas</span><div class="progress-track"><div id="progressFill"></div></div></div>
+      </div>
+      <div class="mobile-controls" aria-label="Controles de movimento">
+        <div class="dpad">
+          <button data-dir="up" aria-label="Cima">▲</button>
+          <div><button data-dir="left" aria-label="Esquerda">◀</button><button data-dir="down" aria-label="Baixo">▼</button><button data-dir="right" aria-label="Direita">▶</button></div>
+        </div>
+        <button id="actionBtn" class="action-btn">AÇÃO</button>
+      </div>
+    </section>
+    <footer>Use WASD ou as setas no computador. No celular, use os controles direcionais.</footer>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="close" aria-label="Fechar">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
+    }
+  </script>
+</body>
+</html>
